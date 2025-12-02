@@ -1,0 +1,20 @@
+# Directorios importantes que NO deben subirse a Git
+data/
+models/
+metrics/
+.venv/
+env/
+venv/
+*.pkl
+*.joblib # Por si olvidas la ruta del archivo, cubre todos los joblib
+
+# Archivos de Python
+__pycache__/
+*.pyc
+
+# Archivos de Jupyter/IPython Notebooks
+.ipynb_checkpoints
+*.bak
+
+# Logs de Experimentación (Si usas herramientas como MLflow, también iría aquí)
+logs/

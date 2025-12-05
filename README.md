@@ -9,7 +9,8 @@ Desarrollo de un modelo de Machine Learning para predecir la **fuga de clientes 
 El proyecto sigue la convención de estructura de proyectos de Data Science, siendo la carpeta `src/` el corazón del código modular:
 
 ```bash
-├── app/ # Futura aplicación de despliegue (Fase 2)
+├── app/ # Aplicación
+├── assets/ # Imágenes y recursos estáticos para documentación
 ├── data/ # Almacena datos crudos y procesados 
 ├── models/ # Modelos serializados (Pipeline + Modelo final) 
 ├── metrics/ # Reportes de evaluación del modelo 
@@ -23,7 +24,7 @@ El proyecto sigue la convención de estructura de proyectos de Data Science, sie
 ```
 ## Instalación y Configuración
 
-Para replicar el ambiente y ejecutar el *pipeline*, sigue estos pasos:
+Para replicar el ambiente y ejecutar el *pipeline*, segui estos pasos:
 
 1.  **Clonar el repositorio:**
     ```bash
@@ -32,16 +33,17 @@ Para replicar el ambiente y ejecutar el *pipeline*, sigue estos pasos:
     ```
 
 2.  **Crear y activar el Entorno Virtual:**
-**Opción A: Usando `venv` (Recomendado para Python)**
+
+    **Opción A: Usando `venv`**
     ```bash
     python -m venv venv
-    source venv/bin/activate  # En Linux/macOS
-    # .\venv\Scripts\activate  # En Windows
+    source venv/bin/activate  # Linux/macOS
+    # .\venv\Scripts\activate  # Windows
     ```
 
     **Opción B: Usando Conda/Miniconda**
     ```bash
-    conda create -n churn_env python=3.x  # Cambia 3.x a tu versión de Python
+    conda create -n churn_env python=3.x  # Tu versión de Python
     conda activate churn_env
     ```
 
@@ -51,11 +53,39 @@ Para replicar el ambiente y ejecutar el *pipeline*, sigue estos pasos:
     ```
 
 4.  **Colocar Datos Crudos:**
-    * Asegúrate de colocar `train.csv` en `data/raw/train/` y `inference.csv` en `data/raw/inference/`.
+    * Asegurate de colocar `train.csv` en `data/raw/train/` e `inference.csv` en `data/raw/inference/`.
+    * Los archivos CSV deben contener al menos las siguientes columnas: 
+    CreditScore, Age, Tenure, Balance, NumOfProducts, HasCrCard, IsActiveMember, Geography, Gender.
+
 
 ##  Ejecución del Pipeline Completo
 
-Una vez que las dependencias están instaladas y los datos crudos están en su lugar, puedes ejecutar el flujo completo de ML con el script de orquestación:
+Una vez que las dependencias están instaladas y los datos crudos están en su lugar, podes ejecutar el flujo completo de ML con el script de orquestación:
 
 ```bash
 python pipeline.py
+```
+
+## Uso de la aplicación
+
+El proyecto incluye una interfaz gráfica interactiva desarrollada con **Streamlit** que permite a los usuarios de negocio interactuar con el modelo sin tocar código. 
+
+Para iniciar la aplicación, ejecuta desde la terminal:
+```bash
+streamlit run app/app.py
+```
+
+La aplicación se abre en tu navegador (usualmente en http://localhost:8501) y cuenta con dos funcionalidades principales:
+
+**A. Predicción Individual (Tiempo Real)**
+
+Permite ingresar las variables de un cliente (Puntaje, Edad, Saldo Promedio, etc.) para obtener su probabilidad de abandono al instante. Incluye visualización de riesgo mediante gráficos de medidor.
+
+<img src="assets/app_demo_form.png">
+
+
+**B. Predicción por Lote (Batch Inference)**
+
+Para procesar grandes volúmenes de datos. Permite subir un archivo .csv, procesarlo con el pipeline completo y descargar los resultados con las probabilidades calculadas.
+
+<img src="assets/app_demo_batch.png">

@@ -41,3 +41,8 @@ MODEL_PARAMS = {
     'subsample': 0.8,
     'random_state': RANDOM_STATE 
 }
+
+EXPECTED_COLS = [
+    'CreditScore', 'Age', 'Tenure', 'Balance', 'NumOfProducts', 
+    'HasCrCard', 'IsActiveMember', 'Geography', 'Gender'
+]

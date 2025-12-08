@@ -54,6 +54,8 @@ def evaluate():
     print(classification_report(y_test, y_pred))
     print("="*40)
 
+
+
     # Guardar métricas en archivo (Para auditoría/historial)
     print(f"\n   -> Guardando métricas en {METRICS_FILE}...")
     os.makedirs(METRICS_DIR, exist_ok=True)

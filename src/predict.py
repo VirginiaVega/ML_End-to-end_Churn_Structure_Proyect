@@ -2,7 +2,8 @@ import pandas as pd
 import joblib
 import numpy as np
 import os
-from src.config import MODEL_FILE, EXPECTED_COLS
+from src.config import MODEL_FILE, EXPECTED_COLS, LAST_INFERENCE_RESULTS_FILE
+from pathlib import Path
 
 # Cargar el pipeline de ML guardado 
 try:
@@ -56,6 +57,9 @@ def predict_batch(df: pd.DataFrame) -> pd.DataFrame:
 
     # Adjuntar resultados al DataFrame original
     df_result['Churn_Probability'] = probabilities
+
+    # Guardar resultados del batch para el dashboard de riesgo
+    df_result.to_csv(LAST_INFERENCE_RESULTS_FILE, index=False)
     
     return df_result
 
@@ -69,7 +73,6 @@ def _enforce_dtypes(df: pd.DataFrame) -> pd.DataFrame:
     df['NumOfProducts'] = df['NumOfProducts'].astype(int)
     df['HasCrCard'] = df['HasCrCard'].astype(int)
     df['IsActiveMember'] = df['IsActiveMember'].astype(int)
-    # Categoricas se mantienen como object/string
     return df
 
 

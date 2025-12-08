@@ -12,8 +12,7 @@ from src.config import MODEL_PARAMS, MODEL_FILE, MODEL_DIR, TARGET_COLUMN
 def train_final_model():
 
     train_df = load_processed_data(set_name='train')  
-    X_train, y_train = split_X_y(train_df)
-    
+    X_train, y_train = split_X_y(train_df)   
     
     preprocessor = get_feature_pipeline(train_df)
 

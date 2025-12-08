@@ -26,6 +26,9 @@ MODEL_FILE = MODEL_DIR / "gradient_boosting_v1.joblib"
 METRICS_DIR = BASE_DIR / "metrics"
 METRICS_FILE = METRICS_DIR / "evaluation_report.json"
 
+LAST_INFERENCE_RESULTS_FILE = PROCESSED_DIR / "last_inference_results.csv"
+
+
 
 # PARÁMETROS Y CONSTANTES
 

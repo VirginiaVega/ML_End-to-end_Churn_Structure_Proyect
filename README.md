@@ -68,14 +68,14 @@ python pipeline.py
 
 ## Uso de la aplicación
 
-El proyecto incluye una interfaz gráfica interactiva desarrollada con **Streamlit** que permite a los usuarios de negocio interactuar con el modelo sin tocar código. 
+El proyecto incluye una interfaz gráfica interactiva desarrollada con **Streamlit**, pensada para que analistas y equipos de negocio puedan utilizar el modelo sin necesidad de escribir código.
 
 Para iniciar la aplicación, ejecuta desde la terminal:
 ```bash
 streamlit run app/app.py
 ```
 
-La aplicación se abre en tu navegador (usualmente en http://localhost:8501) y cuenta con dos funcionalidades principales:
+La aplicación se abrirá automáticamente en tu navegador (generalmente en http://localhost:8501) y ofrece dos funcionalidades principales:
 
 **A. Predicción Individual (Tiempo Real)**
 
@@ -86,6 +86,34 @@ Permite ingresar las variables de un cliente (Puntaje, Edad, Saldo Promedio, etc
 
 **B. Predicción por Lote (Batch Inference)**
 
-Para procesar grandes volúmenes de datos. Permite subir un archivo .csv, procesarlo con el pipeline completo y descargar los resultados con las probabilidades calculadas.
+Para procesar grandes volúmenes de datos simultaneamente. Permite subir un archivo .csv con diferentes clientes, procesarlo con el pipeline completo y descargar los resultados enriquecidos con las probabilidades calculadas. Excelente para análisis masivos o campañas de retención.
 
 <img src="assets/app_demo_batch.png">
+
+## Dashboards incluidos
+Ademas de las funcionalidades principales, el proyecto incorpora tres dashboards interactivos desarrollados con **Streamlit**, que permiten explorar datos, analizar el rendimiento del modelo y detectar clientes en riesgo sin intervención técnica. 
+
+**A. Dashboard de Analisis Exploratorio (EDA)**
+
+Permite explorar el dataset procesado utilizado para entrenar el modelo. Incluye la distribución de las variables.
+
+<img src="assets/dashboard_eda.png">
+
+**B. Dashboard de Evaluación del Modelo**
+
+Muestra el rendimiento del modelo usando el test_set e indicadores guardados. Inlcuye metricas, matriz de confusión e interpretación visual de los resultados. 
+
+<img src="assets/dashboard_model.png">
+
+**C. Dashboard informe Clientes de Alto Riesgo de Abandono**
+
+Presenta un informe interactivo generado a partir del último archivo de inferencia procesado. Permite visualizar qué clientes presentan mayor probabilidad de abandonar. Excelente para equipos de retención y marketing.
+
+<img src="assets/dashboard_report.png">
+
+## Proyecto desarrollado por:
+Virginia Vega -  Data Scientist. 2025
+
+📧 Contacto: virginiavegaok@gmail.com
+
+🌐 LinkedIn: linkedin.com/in/virginia-vega-ok

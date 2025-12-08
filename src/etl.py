@@ -59,7 +59,6 @@ def split_and_save():
 
 
 def load_processed_data(set_name: str):
-    """Carga el conjunto de datos procesado especificado (train, test o inference)."""
     if set_name == 'train':
         return pd.read_csv(TRAIN_SET_FILE)
     elif set_name == 'test':

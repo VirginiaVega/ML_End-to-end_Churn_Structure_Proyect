@@ -97,7 +97,7 @@ Ademas de las funcionalidades principales, el proyecto incorpora tres dashboards
 
 Permite explorar el dataset procesado utilizado para entrenar el modelo. Incluye la distribución de las variables.
 
-<img src="assets/dashboard_eda.png">
+<img src="assets/dashboard_EDA.png">
 
 **B. Dashboard de Evaluación del Modelo**
 

@@ -1,6 +1,5 @@
 # Directorios importantes que NO deben subirse a Git
-data/
-models/
+data/raw
 metrics/
 .venv/
 env/

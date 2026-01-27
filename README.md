@@ -77,18 +77,20 @@ streamlit run app/app.py
 
 La aplicación se abrirá automáticamente en tu navegador (generalmente en http://localhost:8501) y ofrece dos funcionalidades principales:
 
-**A. Predicción Individual (Tiempo Real)**
-
-Permite ingresar las variables de un cliente (Puntaje, Edad, Saldo Promedio, etc.) para obtener su probabilidad de abandono al instante. Incluye visualización de riesgo mediante gráficos de medidor.
-
-<img src="assets/app_demo_form.png">
 
 
-**B. Predicción por Lote (Batch Inference)**
+
+**A. Predicción por Lote (Batch Inference)**
 
 Para procesar grandes volúmenes de datos simultaneamente. Permite subir un archivo .csv con diferentes clientes, procesarlo con el pipeline completo y descargar los resultados enriquecidos con las probabilidades calculadas. Excelente para análisis masivos o campañas de retención.
 
 <img src="assets/app_demo_batch.png">
+
+**B. Predicción Individual (Tiempo Real)**
+
+Permite ingresar las variables de un cliente (Puntaje, Edad, Saldo Promedio, etc.) para obtener su probabilidad de abandono al instante. Incluye visualización de riesgo mediante gráficos de medidor.
+
+<img src="assets/app_demo_form.png">
 
 ## Dashboards incluidos
 Ademas de las funcionalidades principales, el proyecto incorpora tres dashboards interactivos desarrollados con **Streamlit**, que permiten explorar datos, analizar el rendimiento del modelo y detectar clientes en riesgo sin intervención técnica. 

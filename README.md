@@ -119,3 +119,6 @@ Virginia Vega -  Data Scientist. 2025
 📧 Contacto: virginiavegaok@gmail.com
 
 🌐 LinkedIn: linkedin.com/in/virginia-vega-ok
+
+🔗 Accede a la aplicación en Streamlit
+https://churnpredictionv.streamlit.app/ 

@@ -1,11 +1,8 @@
 # Directorios importantes que NO deben subirse a Git
 data/raw
-metrics/
 .venv/
 env/
 venv/
-*.pkl
-*.joblib # Por si olvidas la ruta del archivo, cubre todos los joblib
 
 # Archivos de Python
 __pycache__/
